@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chemistry Midterm – Wayground Style</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f4f8;
+  padding: 20px;
+}
+h1 {
+  text-align: center;
+}
+#timer {
+  text-align: center;
+  font-size: 22px;
+  color: #c62828;
+  margin-bottom: 15px;
+}
+.quiz-box {
+  background: #fff;
+  max-width: 1000px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.1);
+}
+.question {
+  font-weight: bold;
+  margin-top: 25px;
+}
+.option {
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 5px;
+  background: #e0e0e0;
+  cursor: pointer;
+}
+.option:hover {
+  background: #d0d0d0;
+}
+.correct {
+  background: #a5d6a7 !important;
+}
+.wrong {
+  background: #ef9a9a !important;
+}
+.answer {
+  margin-top: 5px;
+  font-style: italic;
+  color: #2e7d32;
+}
+#score {
+  text-align: center;
+  font-size: 22px;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>Chemistry Midterm Review (Wayground Style)</h1>
+<div id="timer">Time Left: 60:00</div>
+
+<div class="quiz-box" id="quiz"></div>
+<div id="score"></div>
+
+<script>
+/* ================= TIMER ================= */
+let timeLeft = 60 * 60;
+const timerDisplay = document.getElementById("timer");
+
+const countdown = setInterval(() => {
+  let min = Math.floor(timeLeft / 60);
+  let sec = timeLeft % 60;
+  timerDisplay.textContent = `Time Left: ${min}:${sec.toString().padStart(2,"0")}`;
+  timeLeft--;
+  if (timeLeft < 0) {
+    clearInterval(countdown);
+    finishQuiz();
+  }
+}, 1000);
+
+/* ================= QUESTIONS ================= */
+const questions = [
+
+/* Definition & Scope of Chemistry */
+{
+q:"Chemistry is defined as the study of matter and the changes it undergoes. Which statement best explains why chemistry is considered a central science?",
+o:[
+"Because it only studies living organisms",
+"Because it connects physical sciences with life and applied sciences",
+"Because it replaces physics and biology",
+"Because it only focuses on laboratory work"
+],
+a:1
+},
+{
+q:"Which branch of chemistry is MOST concerned with identifying the components of a substance and determining their quantities?",
+o:["Organic chemistry","Physical chemistry","Analytical chemistry","Biochemistry"],
+a:2
+},
+
+/* Scientific Method */
+{
+q:"A student notices that plants grow faster when exposed to sunlight. She proposes that sunlight affects plant growth. This proposed explanation is best described as a:",
+o:["Scientific law","Theory","Hypothesis","Conclusion"],
+a:2
+},
+{
+q:"In a controlled experiment, which variable is intentionally changed to observe its effect?",
+o:["Dependent variable","Controlled variable","Independent variable","Responding constant"],
+a:2
+},
+
+/* Matter & Energy */
+{
+q:"Which of the following situations represents a chemical change rather than a physical change?",
+o:[
+"Ice melting into liquid water",
+"Water boiling into steam",
+"Iron reacting with oxygen to form rust",
+"Sugar dissolving in water"
+],
+a:2
+},
+{
+q:"Energy that is stored due to position or composition, such as energy in a stretched spring or a charged battery, is called:",
+o:["Kinetic energy","Thermal energy","Potential energy","Radiant energy"],
+a:2
+},
+
+/* Measurement */
+{
+q:"Two students measure the same object. Student A obtains values very close to the true value, while Student B gets similar values each time but far from the true value. Student A is more ____ while Student B is more ____.",
+o:["Precise, accurate","Accurate, precise","Exact, precise","Precise, exact"],
+a:1
+},
+{
+q:"Which SI base unit is used to measure temperature in scientific experiments?",
+o:["Degree Celsius","Degree Fahrenheit","Kelvin","Rankine"],
+a:2
+},
+
+/* Dimensional Analysis */
+{
+q:"Dimensional analysis is an important problem-solving method in chemistry because it:",
+o:[
+"Determines atomic structure",
+"Ensures unit consistency during calculations",
+"Measures mass directly",
+"Identifies chemical reactions"
+],
+a:1
+},
+{
+q:"Which conversion factor would correctly convert meters to centimeters?",
+o:["1 m / 100 cm","100 cm / 1 m","10 cm / 1 m","1 cm / 10 m"],
+a:1
+},
+
+/* Significant Figures */
+{
+q:"How many significant figures are present in the measured value 0.004560?",
+o:["2","3","4","5"],
+a:2
+},
+{
+q:"When adding measurements, the final answer must be rounded based on:",
+o:[
+"Least number of significant figures",
+"Greatest number of significant figures",
+"Least number of decimal places",
+"Greatest number of decimal places"
+],
+a:2
+},
+
+/* Atomic Theory */
+{
+q:"John Dalton’s atomic theory proposed that atoms of the same element are identical. Which modern discovery shows this statement is not entirely true?",
+o:[
+"Electrons",
+"Protons",
+"Isotopes",
+"Atomic orbitals"
+],
+a:2
+},
+{
+q:"Which scientist discovered the nucleus through the gold foil experiment?",
+o:["Dalton","Thomson","Rutherford","Bohr"],
+a:2
+},
+
+/* Nucleus & Subatomic Particles */
+{
+q:"The atomic number of an element is defined as the number of:",
+o:["Neutrons","Electrons","Protons","Nucleons"],
+a:2
+},
+{
+q:"Which subatomic particle has a mass close to 1 amu and no electric charge?",
+o:["Electron","Proton","Neutron","Positron"],
+a:2
+},
+
+/* Isotopes */
+{
+q:"Two atoms have the same atomic number but different mass numbers. These atoms are classified as:",
+o:["Ions","Isomers","Isotopes","Allotropes"],
+a:2
+},
+{
+q:"Why do isotopes of an element have nearly identical chemical properties?",
+o:[
+"They have the same number of neutrons",
+"They have the same electron configuration",
+"They have the same mass number",
+"They have different nuclei"
+],
+a:1
+},
+
+/* Periodic Table */
+{
+q:"Elements are arranged in the modern periodic table in order of increasing:",
+o:["Atomic mass","Number of neutrons","Atomic number","Electron affinity"],
+a:2
+},
+{
+q:"Elements within the same group on the periodic table tend to have similar properties because they:",
+o:[
+"Have the same mass",
+"Have the same number of valence electrons",
+"Are in the same period",
+"Have the same atomic size"
+],
+a:1
+},
+
+/* Electron Configuration */
+{
+q:"Electron configuration refers to the arrangement of electrons in:",
+o:[
+"The nucleus",
+"Energy levels and orbitals",
+"The atomic mass",
+"Chemical bonds"
+],
+a:1
+},
+{
+q:"Which sublevel can hold a maximum of six electrons?",
+o:["s","p","d","f"],
+a:1
+},
+
+/* Quantum Theory */
+{
+q:"The development of quantum theory was necessary because classical physics could not explain:",
+o:[
+"Planetary motion",
+"Atomic spectra",
+"Gravity",
+"Electric circuits"
+],
+a:1
+},
+{
+q:"Max Planck proposed that energy is:",
+o:[
+"Continuous",
+"Emitted randomly",
+"Quantized into small packets",
+"Independent of frequency"
+],
+a:2
+},
+
+/* Schrödinger */
+{
+q:"The Schrödinger equation is used to determine:",
+o:[
+"Exact paths of electrons",
+"Probability of finding electrons",
+"Atomic mass",
+"Proton charge"
+],
+a:1
+},
+
+/* Photoelectric Effect */
+{
+q:"The photoelectric effect demonstrates that light can behave as:",
+o:[
+"A wave only",
+"A particle only",
+"Both wave and particle",
+"Neither wave nor particle"
+],
+a:1
+},
+
+/* Bohr Theory */
+{
+q:"According to Bohr’s model, electrons emit or absorb energy when they:",
+o:[
+"Change orbitals",
+"Change speed",
+"Jump between energy levels",
+"Move randomly"
+],
+a:2
+},
+
+/* Quantum Numbers */
+{
+q:"Which quantum number describes the orientation of an orbital in space?",
+o:["n","l","mₗ","mₛ"],
+a:2
+},
+{
+q:"The spin quantum number indicates:",
+o:[
+"Energy level",
+"Orbital shape",
+"Electron spin direction",
+"Orbital orientation"
+],
+a:2
+},
+
+/* Aufbau, Pauli, Hund */
+{
+q:"The Aufbau principle states that electrons occupy orbitals in order of:",
+o:["Decreasing mass","Increasing energy","Decreasing energy","Random filling"],
+a:2
+},
+{
+q:"Hund’s rule states that electrons fill degenerate orbitals by:",
+o:[
+"Pairing immediately",
+"Occupying singly with parallel spins",
+"Opposite spins first",
+"Skipping orbitals"
+],
+a:1
+}
+
+];
+
+/* ================= QUIZ LOGIC ================= */
+let score = 0;
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item, index) => {
+  const div = document.createElement("div");
+  div.innerHTML = `<div class="question">${index + 1}. ${item.q}</div>`;
+  let answered = false;
+
+  item.o.forEach((opt, i) => {
+    const btn = document.createElement("div");
+    btn.className = "option";
+    btn.textContent = opt;
+
+    btn.onclick = () => {
+      if (answered) return;
+      answered = true;
+
+      if (i === item.a) {
+        btn.classList.add("correct");
+        score++;
+      } else {
+        btn.classList.add("wrong");
+        div.children[item.a + 1].classList.add("correct");
+      }
+
+      const ans = document.createElement("div");
+      ans.className = "answer";
+      ans.textContent = "Correct Answer: " + item.o[item.a];
+      div.appendChild(ans);
+    };
+
+    div.appendChild(btn);
+  });
+
+  quiz.appendChild(div);
+});
+
+function finishQuiz() {
+  quiz.innerHTML = "";
+  document.getElementById("score").innerHTML =
+    `<strong>Time’s up!</strong><br>Your Score: ${score} / ${questions.length}`;
+}
+</script>
+
+</body>
+  </html>
